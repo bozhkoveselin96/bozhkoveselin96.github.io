@@ -427,10 +427,10 @@ const PROJECTS = [
     links: []
   },
   {
-    title: "COVID-19 spread simulation",
-    tag: "Side project", year: "2020",
-    desc: "A 10×10 world of 100 people where one infection spreads by simple rules — neighbour priority, 3-day recovery, immunity. Originally a PHP backend with a vanilla JS front end; playable live below.",
-    stack: ["PHP", "OOP", "JavaScript"],
+    title: "The Outbreak — COVID-19 simulation",
+    tag: "Side project", year: "2020 → 2026",
+    desc: "A grid world where one patient zero spreads a virus to one neighbour a day. First written in 2020 as a small PHP exercise; revived in 2026 with a strictly typed PHP 8.6 API, a React + TypeScript front page designed as a printed daily bulletin, tests and Docker Compose. Playable live below.",
+    stack: ["PHP 8.6", "React", "TypeScript", "Vite", "PHPUnit", "Docker"],
     links: [{label:"Try live", demo:"covid"}, {label:"GitHub", url:"https://github.com/bozhkoveselin96/covid-19-simulation"}]
   },
   {
@@ -443,10 +443,10 @@ const PROJECTS = [
 ];
 /* ===== Live demos shown in the Playground ===== */
 const LIVE = [
-  { id:"covid", name:"COVID-19 simulation", path:"demos/covid-19-simulation/",
+  { id:"covid", name:"The Outbreak", path:"demos/covid-19-simulation/",
     repo:"https://github.com/bozhkoveselin96/covid-19-simulation",
-    desc:"Simulates how a virus spreads through 100 people. Pick the number of days, then play, pause or scrub through the timeline. The original PHP backend algorithm is ported to JavaScript so it runs in your browser.",
-    stack:["PHP → JS port","Vanilla JS","Canvas"] }
+    desc:"Set the world size, the length of the run and how long people stay ill, click a resident to pick patient zero, then read the outbreak day by day. Here the React app runs fully in your browser — the PHP engine's rules are mirrored in TypeScript, since GitHub Pages can't run PHP.",
+    stack:["React 19","TypeScript","PHP 8.6 engine"] }
 ];
 
 /* Example of a side project entry:
