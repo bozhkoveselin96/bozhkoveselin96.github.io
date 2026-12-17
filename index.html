@@ -153,6 +153,26 @@ h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.035em;line-height:1.05;font
 .links svg{width:15px;height:15px}
 .card.feat{grid-column:span 2;min-height:0}
 
+/* playground */
+.pg{border:1px solid var(--line2);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.pg-bar{display:flex;align-items:center;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.pg-dots{display:flex;gap:7px}.pg-dots i{width:11px;height:11px;border-radius:50%;background:var(--tline)}
+.pg-tabs{display:flex;gap:6px;flex:1;overflow-x:auto}
+.pg-tab{flex:none;font:500 13.5px var(--sans);padding:7px 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px}
+.pg-tab:hover{color:var(--text)}
+.pg-tab.on{background:var(--card);border-color:var(--line2);color:var(--text)}
+.pg-tab .live{width:7px;height:7px;border-radius:50%;background:var(--accent2)}
+.pg-act{display:flex;gap:6px}
+.pg-act a{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;color:var(--muted);border:1px solid var(--line2);font-size:15px}
+.pg-act a:hover{color:var(--text);border-color:var(--muted)}
+.pg-act svg{width:16px;height:16px}
+.pg-url{padding:8px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
+.pg-url span::before{content:"🔒 ";filter:grayscale(1);opacity:.6}
+#pgFrame{display:block;width:100%;height:640px;border:0;background:var(--bg)}
+.pg-info{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
+.pg-info p{color:var(--muted);font-size:15px;max-width:640px}
+.pg-info .stack{margin-top:0}
+
 /* experience */
 .timeline{position:relative;border-left:1px solid var(--line2);margin-left:6px}
 .job{position:relative;padding:0 0 52px 40px}
@@ -225,6 +245,7 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
   <a href="#top" class="logo">vb.dev</a>
   <a href="#about" class="l hide-m">About</a>
   <a href="#work" class="l">Work</a>
+  <a href="#playground" class="l hide-m">Live</a>
   <a href="#experience" class="l">Experience</a>
   <a href="#stack" class="l hide-m">Stack</a>
   <button class="theme" id="theme" type="button" aria-label="Switch light / dark theme">
@@ -301,8 +322,25 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
     <div class="grid" id="projects"></div>
   </section>
 
+  <section id="playground">
+    <div class="head rv"><div class="eyebrow">03 — Playground</div><h2>Try my projects live.</h2><p class="sub">Not screenshots — the real thing, running right here. Click around.</p></div>
+    <div class="pg rv">
+      <div class="pg-bar">
+        <div class="pg-dots"><i></i><i></i><i></i></div>
+        <div class="pg-tabs" id="pgTabs" role="tablist"></div>
+        <div class="pg-act">
+          <a id="pgSrc" target="_blank" rel="noopener" title="Source code on GitHub"></a>
+          <a id="pgOpen" target="_blank" rel="noopener" title="Open in a new tab">↗</a>
+        </div>
+      </div>
+      <div class="pg-url"><span id="pgUrl"></span></div>
+      <iframe id="pgFrame" title="Live project demo" loading="lazy"></iframe>
+      <div class="pg-info" id="pgInfo"></div>
+    </div>
+  </section>
+
   <section id="experience">
-    <div class="head rv"><div class="eyebrow">03 — Experience</div><h2>Where I've worked.</h2></div>
+    <div class="head rv"><div class="eyebrow">04 — Experience</div><h2>Where I've worked.</h2></div>
     <div class="timeline">
       <div class="job now rv">
         <div class="meta">Jan 2024 — Sep 2026</div>
@@ -332,7 +370,7 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
   </section>
 
   <section id="stack">
-    <div class="head rv"><div class="eyebrow">04 — Stack</div><h2>Every layer of the stack.</h2><p class="sub">From what users click to where the data lives — and the async work in between.</p></div>
+    <div class="head rv"><div class="eyebrow">05 — Stack</div><h2>Every layer of the stack.</h2><p class="sub">From what users click to where the data lives — and the async work in between.</p></div>
     <div class="layers">
       <div class="layer rv"><div class="ln"><b>Frontend</b><span>What users see</span></div><div class="pills"><span>React</span><span>Next.js</span><span>JavaScript</span><span>Livewire</span><span>Statamic</span><span>Vite</span><span>Nx</span></div></div>
       <div class="layer rv"><div class="ln"><b>API & backend</b><span>Business logic</span></div><div class="pills"><span>PHP</span><span>Laravel</span><span>Python</span><span>Django</span><span>REST APIs</span><span>Zendesk</span><span>Integrations</span></div></div>
@@ -347,7 +385,7 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
   </section>
 
   <div class="contact rv" id="contact">
-    <div class="eyebrow">05 — Contact</div>
+    <div class="eyebrow">06 — Contact</div>
     <h2>Need someone to ship the whole feature? Let's talk.</h2>
     <p class="sub">I'm open to software engineering opportunities. The fastest way to reach me is email.</p>
     <div class="row">
@@ -389,6 +427,13 @@ const PROJECTS = [
     links: []
   },
   {
+    title: "COVID-19 spread simulation",
+    tag: "Side project", year: "2020",
+    desc: "A 10×10 world of 100 people where one infection spreads by simple rules — neighbour priority, 3-day recovery, immunity. Originally a PHP backend with a vanilla JS front end; playable live below.",
+    stack: ["PHP", "OOP", "JavaScript"],
+    links: [{label:"Try live", demo:"covid"}, {label:"GitHub", url:"https://github.com/bozhkoveselin96/covid-19-simulation"}]
+  },
+  {
     title: "AI-assisted engineering workflows",
     tag: "Exploration", year: "2025 — now", featured: true,
     desc: "Using Claude Code as an everyday engineering partner — agentic development, debugging, code review and automation — to make shipping faster and safer.",
@@ -396,12 +441,21 @@ const PROJECTS = [
     links: []
   }
 ];
+/* ===== Live demos shown in the Playground ===== */
+const LIVE = [
+  { id:"covid", name:"COVID-19 simulation", path:"demos/covid-19-simulation/",
+    repo:"https://github.com/bozhkoveselin96/covid-19-simulation",
+    desc:"Simulates how a virus spreads through 100 people. Pick the number of days, then play, pause or scrub through the timeline. The original PHP backend algorithm is ported to JavaScript so it runs in your browser.",
+    stack:["PHP → JS port","Vanilla JS","Canvas"] }
+];
+
 /* Example of a side project entry:
   { title:"My project", tag:"Side project", year:"2025", desc:"What it does.",
     stack:["Laravel","Vue"], links:[{label:"Live",url:"https://..."},{label:"GitHub",url:"https://github.com/..."}] }
 */
 
 const ic = {
+  Play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
   Live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg>',
   GitHub:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2 0 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>'
 };
@@ -415,7 +469,9 @@ function render(){
       <div class="top"><span class="tag">${esc(p.tag)}</span><span class="yr">${esc(p.year)}</span></div>
       <h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p>
       <div class="stack">${p.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
-      ${p.links.length ? `<div class="links">${p.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${ic[l.label]||ic.Live}${esc(l.label)}</a>`).join('')}</div>`:''}
+      ${p.links.length ? `<div class="links">${p.links.map(l=> l.demo
+        ? `<a href="#playground" data-demo="${esc(l.demo)}">${ic.Play}${esc(l.label)}</a>`
+        : `<a href="${esc(l.url)}" target="_blank" rel="noopener">${ic[l.label]||ic.Live}${esc(l.label)}</a>`).join('')}</div>`:''}
     </article>`).join('');
   grid.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect();
@@ -428,6 +484,29 @@ if (tags.length > 2) {
     active = b.dataset.t; filt.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x===b)); render(); });
 } else filt.remove();
 render();
+
+/* playground */
+{
+  const tabs=document.getElementById('pgTabs'), fr=document.getElementById('pgFrame');
+  const ghIcon=ic.GitHub;
+  document.getElementById('pgSrc').innerHTML=ghIcon;
+  let curDemo=null;
+  const fit=()=>{ try{ const d=fr.contentDocument; if(d&&d.body){ fr.style.height=Math.max(480,d.body.scrollHeight)+'px'; } }catch(e){} };
+  fr.addEventListener('load',()=>{ fit(); try{ new ResizeObserver(fit).observe(fr.contentDocument.body); }catch(e){} });
+  window.showDemo=function(id){
+    const d=LIVE.find(x=>x.id===id)||LIVE[0]; if(!d) return;
+    tabs.querySelectorAll('.pg-tab').forEach(t=>t.classList.toggle('on',t.dataset.id===d.id));
+    if(curDemo!==d.id){ fr.src=d.path; curDemo=d.id; }
+    document.getElementById('pgOpen').href=d.path;
+    document.getElementById('pgSrc').href=d.repo;
+    document.getElementById('pgUrl').textContent=location.host+location.pathname.replace(/index\.html$/,'')+d.path;
+    document.getElementById('pgInfo').innerHTML=`<p>${esc(d.desc)}</p><div class="stack">${d.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;
+  };
+  tabs.innerHTML=LIVE.map(d=>`<button class="pg-tab" role="tab" data-id="${esc(d.id)}" type="button"><span class="live"></span>${esc(d.name)}</button>`).join('');
+  tabs.addEventListener('click',e=>{ const b=e.target.closest('.pg-tab'); if(b) showDemo(b.dataset.id); });
+  showDemo(LIVE[0].id);
+  document.addEventListener('click',e=>{ const a=e.target.closest('a[data-demo]'); if(a) showDemo(a.dataset.demo); });
+}
 
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {threshold:.12});
