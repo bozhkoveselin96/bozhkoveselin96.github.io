@@ -170,6 +170,20 @@ h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.035em;line-height:1.05;font
 .pg-url{padding:8px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--dim)}
 .pg-url span::before{content:"🔒 ";filter:grayscale(1);opacity:.6}
 #pgFrame{display:block;width:100%;height:640px;border:0;background:var(--bg)}
+.pg-toggle{display:flex;align-items:center;gap:18px;width:100%;padding:22px 24px;border:1px solid var(--line2);border-radius:18px;background:var(--card);color:var(--text);font:inherit;text-align:left;cursor:pointer;transition:border-color .25s,transform .25s}
+.pg-toggle:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pg-toggle .pi{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff}
+.pg-toggle .pi svg{width:18px;height:18px;margin-left:2px;transition:transform .3s}
+.pg-toggle b{display:block;font-size:18px;font-weight:600}
+.pg-toggle small{display:block;color:var(--muted);font-size:14.5px}
+.pg-toggle .chev{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.pg-toggle[aria-expanded=true]{border-radius:18px 18px 0 0;border-bottom-color:transparent;transform:none}
+.pg-toggle[aria-expanded=true] .pi svg{transform:rotate(90deg)}
+.pg-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.7,.2,1)}
+.pg-wrap.open{grid-template-rows:1fr}
+.pg-wrap>div{overflow:hidden}
+.pg-wrap .pg{border-radius:0 0 18px 18px;border-top-color:var(--line)}
+@media (max-width:600px){.pg-toggle .chev{display:none}}
 .pg-info{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
 .pg-info p{color:var(--muted);font-size:15px;max-width:640px}
 .pg-info .stack{margin-top:0}
@@ -325,7 +339,13 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
 
   <section id="playground">
     <div class="head rv"><div class="eyebrow">03 — Playground</div><h2>Try my projects live.</h2><p class="sub">Not screenshots — the real thing, running right here. Click around.</p></div>
-    <div class="pg rv">
+    <button class="pg-toggle rv" id="pgToggle" type="button" aria-expanded="false" aria-controls="pgWrap">
+      <span class="pi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+      <span><b id="pgCount">Open the playground</b><small id="pgList"></small></span>
+      <span class="chev" id="pgChev">Click to expand ↓</span>
+    </button>
+    <div class="pg-wrap" id="pgWrap"><div>
+    <div class="pg">
       <div class="pg-bar">
         <div class="pg-dots"><i></i><i></i><i></i></div>
         <div class="pg-tabs" id="pgTabs" role="tablist"></div>
@@ -338,6 +358,7 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
       <iframe id="pgFrame" title="Live project demo" loading="lazy"></iframe>
       <div class="pg-info" id="pgInfo"></div>
     </div>
+    </div></div>
   </section>
 
   <section id="experience">
@@ -491,13 +512,25 @@ render();
   const tabs=document.getElementById('pgTabs'), fr=document.getElementById('pgFrame');
   const ghIcon=ic.GitHub;
   document.getElementById('pgSrc').innerHTML=ghIcon;
-  let curDemo=null;
+  let curDemo=null, pending=null;
+  const tg=document.getElementById('pgToggle'), wrap=document.getElementById('pgWrap');
+  const isOpen=()=>tg.getAttribute('aria-expanded')==='true';
+  function setOpen(o){
+    tg.setAttribute('aria-expanded',o); wrap.classList.toggle('open',o);
+    document.getElementById('pgCount').textContent=o?'Playground':'Open the playground';
+    document.getElementById('pgChev').textContent=o?'Collapse ↑':'Click to expand ↓';
+    if(o && pending && curDemo!==pending){ const d=LIVE.find(x=>x.id===pending); fr.src=d.path; curDemo=d.id; }
+  }
+  window.setPgOpen=setOpen;
+  document.getElementById('pgList').textContent=LIVE.length+' live project'+(LIVE.length>1?'s':'')+' you can click through right here — '+LIVE.map(d=>d.name).join(', ');
+  tg.addEventListener('click',()=>setOpen(!isOpen()));
   const fit=()=>{ try{ const d=fr.contentDocument; if(d&&d.body){ fr.style.height=Math.max(480,d.body.scrollHeight)+'px'; } }catch(e){} };
   fr.addEventListener('load',()=>{ fit(); try{ new ResizeObserver(fit).observe(fr.contentDocument.body); }catch(e){} });
   window.showDemo=function(id){
     const d=LIVE.find(x=>x.id===id)||LIVE[0]; if(!d) return;
     tabs.querySelectorAll('.pg-tab').forEach(t=>t.classList.toggle('on',t.dataset.id===d.id));
-    if(curDemo!==d.id){ fr.src=d.path; curDemo=d.id; }
+    if(curDemo!==d.id && isOpen()){ fr.src=d.path; curDemo=d.id; }
+    pending=d.id;
     document.getElementById('pgOpen').href=d.path;
     document.getElementById('pgSrc').href=d.repo;
     document.getElementById('pgUrl').textContent=location.host+location.pathname.replace(/index\.html$/,'')+d.path;
@@ -506,7 +539,8 @@ render();
   tabs.innerHTML=LIVE.map(d=>`<button class="pg-tab" role="tab" data-id="${esc(d.id)}" type="button"><span class="live"></span>${esc(d.name)}</button>`).join('');
   tabs.addEventListener('click',e=>{ const b=e.target.closest('.pg-tab'); if(b) showDemo(b.dataset.id); });
   showDemo(LIVE[0].id);
-  document.addEventListener('click',e=>{ const a=e.target.closest('a[data-demo]'); if(a) showDemo(a.dataset.demo); });
+  setOpen(false);
+  document.addEventListener('click',e=>{ const a=e.target.closest('a[data-demo]'); if(a){ showDemo(a.dataset.demo); setOpen(true); } });
 }
 
 /* reveal on scroll */
