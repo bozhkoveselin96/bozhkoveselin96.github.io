@@ -455,7 +455,7 @@ const PROJECTS = [
   {
     title: "The Outbreak — COVID-19 simulation",
     tag: "Side project", year: "2020 → 2026",
-    desc: "A grid world where one patient zero spreads a virus to one neighbour a day. First written in 2020 as a small PHP exercise; revived in 2026 with a strictly typed PHP 8.6 API, a React + TypeScript front page designed as a printed daily bulletin, tests and Docker Compose. Playable live below.",
+    desc: "A grid world where one patient zero spreads a virus to one neighbour a day. First written in 2020 as a small PHP exercise; revived in 2026 with a strictly typed PHP 8.6 API, a React + TypeScript front page designed as a printed daily bulletin, tests and Docker Compose. Playable live below, running on its real PHP backend.",
     stack: ["PHP 8.6", "React", "TypeScript", "Vite", "PHPUnit", "Docker"],
     links: [{label:"Try live", demo:"covid"}, {label:"GitHub", url:"https://github.com/bozhkoveselin96/covid-19-simulation"}]
   },
@@ -476,11 +476,10 @@ const PROJECTS = [
 ];
 /* ===== Live demos shown in the Playground ===== */
 const LIVE = [
-  { id:"covid", name:"The Outbreak", path:"demos/covid-19-simulation/",
+  { id:"covid", name:"The Outbreak", path:"https://the-outbreak-ep1h.onrender.com/", external:true, height:900,
     repo:"https://github.com/bozhkoveselin96/covid-19-simulation",
-    desc:"Set the world size, the length of the run and how long people stay ill, click a resident to pick patient zero, then read the outbreak day by day. Here the React app runs fully in your browser — the PHP engine's rules are mirrored in TypeScript, since GitHub Pages can't run PHP.",
-    stack:["React 19","TypeScript","PHP 8.6 engine"],
-    alt:{label:"Run it on the real PHP 8.6 backend ↗", url:"https://the-outbreak-ep1h.onrender.com/"} },
+    desc:"Set the world size, the length of the run and how long people stay ill, click a resident to pick patient zero, then read the outbreak day by day. Every run is computed by the PHP 8.6 API on a live server. The free server sleeps when idle, so the first load can take up to a minute.",
+    stack:["PHP 8.6","React 19","TypeScript","Docker"] },
   { id:"algorithms", name:"Algorithms, step by step", path:"https://algorithms-visualizer-jk6a.onrender.com/", external:true, height:820,
     repo:"https://github.com/bozhkoveselin96/algorithms",
     desc:"Pick a sorting algorithm, generate or type numbers and watch every comparison and swap; then binary-search the sorted list. All the sorting happens in PHP 8.6 on a live server — the browser only replays the recorded steps. The free server sleeps when idle, so the first load can take up to a minute.",
@@ -540,6 +539,11 @@ render();
   window.setPgOpen=setOpen;
   document.getElementById('pgList').textContent=LIVE.length+' live project'+(LIVE.length>1?'s':'')+' you can click through right here — '+LIVE.map(d=>d.name).join(', ');
   tg.addEventListener('click',()=>setOpen(!isOpen()));
+  /* Free Render servers sleep when idle: wake them as soon as the playground comes near. */
+  let woke=false;
+  const wake=()=>{ if(woke) return; woke=true; LIVE.filter(d=>d.external).forEach(d=>{ try{ fetch(d.path,{mode:'no-cors',cache:'no-store'}).catch(()=>{}); }catch(e){} }); };
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ wake(); o.disconnect(); } },{rootMargin:'600px 0px'}).observe(document.getElementById('playground'));
+  tg.addEventListener('pointerenter',wake);
   function load(d){ fr.style.height=(d.height||640)+'px'; fr.src=d.path; curDemo=d.id; }
   const fit=()=>{ if(LIVE.find(x=>x.id===curDemo)?.external) return; try{ const d=fr.contentDocument; if(d&&d.body){ fr.style.height=Math.max(480,d.body.scrollHeight)+'px'; } }catch(e){} };
   fr.addEventListener('load',()=>{ fit(); try{ new ResizeObserver(fit).observe(fr.contentDocument.body); }catch(e){} });
