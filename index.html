@@ -383,7 +383,7 @@ footer{padding:48px 0 40px;margin-top:80px;border-top:1px solid var(--line);disp
         <h3>Full Stack Developer <em>@ Shkolo</em></h3>
         <ul>
           <li>Built product and platform features with Laravel, React, Next.js and Statamic.</li>
-          <li>Built integrations between the platform and Zendesk.</li>
+          <li>Migrated the help resources, schools and users from WordPress to Zendesk; built the Help Center with SSO for Shkolo users, ticket creation in both Zendesk and Shkolo's own system, and Zendesk triggers and webhooks into Shkolo.</li>
           <li>Delivered integrations and backend services across implementation, testing, deployment and maintenance; contributed to code reviews and engineering practices.</li>
         </ul>
       </div>
@@ -439,18 +439,18 @@ const PROJECTS = [
     links: []
   },
   {
+    title: "Shkolo Help Center & Zendesk integration",
+    tag: "Professional", year: "2021 — 2024", featured: true,
+    desc: "Moved all of Shkolo's help resources, schools and users from a legacy WordPress site to Zendesk, and built the Help Center on a Zendesk theme customised for Shkolo. Signed-in Shkolo users reach it through SSO and submit requests that land in Zendesk as tickets with all their context — and also open tickets in Shkolo's own system so developers can pick them up. Wired Zendesk back into Shkolo's systems with triggers and webhooks.",
+    stack: ["Zendesk", "SSO", "Webhooks", "Triggers", "Laravel", "Data migration"],
+    links: [{label:"Shkolo Help Center", url:"https://help.shkolo.com/hc/bg-bg"}]
+  },
+  {
     title: "School platform features",
     tag: "Professional", year: "2021 — 2024", featured2: true,
     desc: "Full-stack product and platform features for Shkolo, a Bulgarian school management platform — React / Next.js interfaces on top of Laravel services and third-party integrations, from implementation to deployment and maintenance.",
     stack: ["Laravel", "React", "Next.js", "Statamic"],
     links: []
-  },
-  {
-    title: "Zendesk integrations",
-    tag: "Professional", year: "2021 — 2024",
-    desc: "Connected the Shkolo platform with Zendesk — integration work on the Laravel side, from implementation and testing through deployment and maintenance.",
-    stack: ["Zendesk", "Laravel", "REST APIs", "Integrations"],
-    links: [{label:"Shkolo Help Center", url:"https://help.shkolo.com/hc/bg-bg"}]
   },
   {
     title: "The Outbreak — COVID-19 simulation",
@@ -468,7 +468,7 @@ const PROJECTS = [
   },
   {
     title: "AI-assisted engineering workflows",
-    tag: "Exploration", year: "2025 — now", featured: true,
+    tag: "Exploration", year: "2025 — now",
     desc: "Using Claude Code as an everyday engineering partner — agentic development, debugging, code review and automation — to make shipping faster and safer.",
     stack: ["Claude Code", "AI agents", "Automation", "Code review"],
     links: []
