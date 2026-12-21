@@ -187,6 +187,8 @@ h2{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.035em;line-height:1.05;font
 .pg-info{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
 .pg-info p{color:var(--muted);font-size:15px;max-width:640px}
 .pg-info .stack{margin-top:0}
+.pg-alt{display:inline-block;margin-top:8px;font-size:14.5px;font-weight:600;color:var(--accent)}
+.pg-alt:hover{text-decoration:underline}
 
 /* experience */
 .timeline{position:relative;border-left:1px solid var(--line2);margin-left:6px}
@@ -458,6 +460,13 @@ const PROJECTS = [
     links: [{label:"Try live", demo:"covid"}, {label:"GitHub", url:"https://github.com/bozhkoveselin96/covid-19-simulation"}]
   },
   {
+    title: "Algorithms, step by step",
+    tag: "Side project", year: "2021 → 2026",
+    desc: "Classic sorting and searching algorithms — bubble, insertion, double-ended selection, counting and quick sort, plus binary search. Started in 2021 at the IT Talents academy; revived in 2026 on PHP 8.6 with tests, a JSON API that records every operation, and a React visualizer that replays them.",
+    stack: ["PHP 8.6", "React", "TypeScript", "PHPUnit", "Docker"],
+    links: [{label:"Try live", demo:"algorithms"}, {label:"GitHub", url:"https://github.com/bozhkoveselin96/algorithms"}]
+  },
+  {
     title: "AI-assisted engineering workflows",
     tag: "Exploration", year: "2025 — now", featured: true,
     desc: "Using Claude Code as an everyday engineering partner — agentic development, debugging, code review and automation — to make shipping faster and safer.",
@@ -470,7 +479,12 @@ const LIVE = [
   { id:"covid", name:"The Outbreak", path:"demos/covid-19-simulation/",
     repo:"https://github.com/bozhkoveselin96/covid-19-simulation",
     desc:"Set the world size, the length of the run and how long people stay ill, click a resident to pick patient zero, then read the outbreak day by day. Here the React app runs fully in your browser — the PHP engine's rules are mirrored in TypeScript, since GitHub Pages can't run PHP.",
-    stack:["React 19","TypeScript","PHP 8.6 engine"] }
+    stack:["React 19","TypeScript","PHP 8.6 engine"],
+    alt:{label:"Run it on the real PHP 8.6 backend ↗", url:"https://the-outbreak-ep1h.onrender.com/"} },
+  { id:"algorithms", name:"Algorithms, step by step", path:"https://algorithms-visualizer-jk6a.onrender.com/", external:true, height:820,
+    repo:"https://github.com/bozhkoveselin96/algorithms",
+    desc:"Pick a sorting algorithm, generate or type numbers and watch every comparison and swap; then binary-search the sorted list. All the sorting happens in PHP 8.6 on a live server — the browser only replays the recorded steps. The free server sleeps when idle, so the first load can take up to a minute.",
+    stack:["PHP 8.6","React","TypeScript","PHPUnit","JSON API"] }
 ];
 
 /* Example of a side project entry:
@@ -521,22 +535,23 @@ render();
     tg.setAttribute('aria-expanded',o); wrap.classList.toggle('open',o);
     document.getElementById('pgCount').textContent=o?'Playground':'Open the playground';
     document.getElementById('pgChev').textContent=o?'Collapse ↑':'Click to expand ↓';
-    if(o && pending && curDemo!==pending){ const d=LIVE.find(x=>x.id===pending); fr.src=d.path; curDemo=d.id; }
+    if(o && pending && curDemo!==pending){ load(LIVE.find(x=>x.id===pending)); }
   }
   window.setPgOpen=setOpen;
   document.getElementById('pgList').textContent=LIVE.length+' live project'+(LIVE.length>1?'s':'')+' you can click through right here — '+LIVE.map(d=>d.name).join(', ');
   tg.addEventListener('click',()=>setOpen(!isOpen()));
-  const fit=()=>{ try{ const d=fr.contentDocument; if(d&&d.body){ fr.style.height=Math.max(480,d.body.scrollHeight)+'px'; } }catch(e){} };
+  function load(d){ fr.style.height=(d.height||640)+'px'; fr.src=d.path; curDemo=d.id; }
+  const fit=()=>{ if(LIVE.find(x=>x.id===curDemo)?.external) return; try{ const d=fr.contentDocument; if(d&&d.body){ fr.style.height=Math.max(480,d.body.scrollHeight)+'px'; } }catch(e){} };
   fr.addEventListener('load',()=>{ fit(); try{ new ResizeObserver(fit).observe(fr.contentDocument.body); }catch(e){} });
   window.showDemo=function(id){
     const d=LIVE.find(x=>x.id===id)||LIVE[0]; if(!d) return;
     tabs.querySelectorAll('.pg-tab').forEach(t=>t.classList.toggle('on',t.dataset.id===d.id));
-    if(curDemo!==d.id && isOpen()){ fr.src=d.path; curDemo=d.id; }
+    if(curDemo!==d.id && isOpen()){ load(d); }
     pending=d.id;
     document.getElementById('pgOpen').href=d.path;
     document.getElementById('pgSrc').href=d.repo;
-    document.getElementById('pgUrl').textContent=location.host+location.pathname.replace(/index\.html$/,'')+d.path;
-    document.getElementById('pgInfo').innerHTML=`<p>${esc(d.desc)}</p><div class="stack">${d.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;
+    document.getElementById('pgUrl').textContent=d.external? d.path.replace(/^https:\/\//,'') : location.host+location.pathname.replace(/index\.html$/,'')+d.path;
+    document.getElementById('pgInfo').innerHTML=`<div><p>${esc(d.desc)}</p>${d.alt?`<a class="pg-alt" href="${esc(d.alt.url)}" target="_blank" rel="noopener">${esc(d.alt.label)}</a>`:''}</div><div class="stack">${d.stack.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;
   };
   tabs.innerHTML=LIVE.map(d=>`<button class="pg-tab" role="tab" data-id="${esc(d.id)}" type="button"><span class="live"></span>${esc(d.name)}</button>`).join('');
   tabs.addEventListener('click',e=>{ const b=e.target.closest('.pg-tab'); if(b) showDemo(b.dataset.id); });
